@@ -22,8 +22,7 @@ ASSETS_DIR = os.path.join(CURRENT_DIR, 'assets')
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
-from prediction import DroidSentryPredictor
-from themes import THEME, get_theme_css, render_banner, get_android_logo_b64, get_android_robot_b64
+
 
 # Load Android Logo & Favicon
 b64_logo = get_android_logo_b64()
@@ -47,17 +46,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Helper: Load Predictor and Metadata
-@st.cache_resource
-def get_predictor():
-    return DroidSentryPredictor(MODELS_DIR)
-
-try:
-    predictor = get_predictor()
-    metadata = predictor.metadata
-except Exception as e:
-    st.error(f"Error loading trained models: {e}")
-    st.stop()
 
 # Initialize Session State
 if 'recent_scans' not in st.session_state:
