@@ -24,10 +24,6 @@ if SRC_DIR not in sys.path:
 
 
 
-# Load Android Logo & Favicon
-b64_logo = get_android_logo_b64()
-b64_robot = get_android_robot_b64()
-
 page_icon_img = None
 robot_icon_path = os.path.join(ASSETS_DIR, 'android_robot_icon.png')
 if os.path.exists(robot_icon_path):
